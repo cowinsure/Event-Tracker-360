@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework import serializers
 
@@ -59,7 +60,10 @@ def find_or_create_user(*, phone, full_name, email=None, password=None):
         raise serializers.ValidationError({"password": "Set a temporary password for a new user."})
     if email and User.objects.filter(email__iexact=email).exists():
         raise serializers.ValidationError({"email": "Another user already has this email."})
-    validate_password(password)
+    try:
+        validate_password(password, User(phone=phone, full_name=full_name))
+    except DjangoValidationError as e:
+        raise serializers.ValidationError({"password": list(e.messages)}) from e
     return User.objects.create_user(phone=phone, password=password, full_name=full_name, email=email), True
 
 

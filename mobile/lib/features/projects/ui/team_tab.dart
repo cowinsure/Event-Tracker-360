@@ -444,9 +444,11 @@ class _AddMemberSheetState extends ConsumerState<_AddMemberSheet> {
         if (!editing)
           TextFormField(
             controller: _password,
+            validator: temporaryPassword,
             decoration: const InputDecoration(
               labelText: 'Temporary password',
-              helperText: 'Only needed for a new phone number',
+              helperText: temporaryPasswordHelp,
+              helperMaxLines: 2,
             ),
           ),
       ],

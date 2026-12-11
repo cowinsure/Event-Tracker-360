@@ -129,6 +129,18 @@ class SkeletonList extends StatelessWidget {
 
 String? requiredText(String? v) => (v == null || v.trim().isEmpty) ? 'Required' : null;
 
+/// Optional temporary password for someone being added by phone. Mirrors the
+/// server's rules so the mistake shows on the field, before anything is sent.
+String? temporaryPassword(String? v) {
+  final p = v ?? '';
+  if (p.isEmpty) return null; // existing SiteLog users need none
+  if (p.length < 8) return 'At least 8 characters';
+  if (RegExp(r'^\d+$').hasMatch(p)) return 'Not only numbers: add a letter or a dash';
+  return null;
+}
+
+const temporaryPasswordHelp = 'Only for a new phone number. 8+ characters, not only numbers, e.g. site-2026';
+
 /// A form in a bottom sheet: title, fields, one primary button. Lifts above the keyboard.
 class SheetForm extends StatelessWidget {
   const SheetForm({

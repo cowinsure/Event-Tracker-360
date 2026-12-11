@@ -383,9 +383,11 @@ class _AddStaffSheetState extends ConsumerState<_AddStaffSheet> {
         _RolePicker(value: _role, myRole: widget.myRole, onChanged: (r) => setState(() => _role = r)),
         TextFormField(
           controller: _password,
+          validator: temporaryPassword,
           decoration: const InputDecoration(
             labelText: 'Temporary password',
-            helperText: 'Only needed if this phone has no SiteLog account yet',
+            helperText: temporaryPasswordHelp,
+            helperMaxLines: 2,
           ),
         ),
       ],
