@@ -46,6 +46,23 @@ if [ ! -f .env.docker ]; then
 else
   echo "== Keeping existing .env.docker"
 fi
+chmod 600 .env.docker
+if grep -Eq '^[^#]*change-me' .env.docker; then
+  echo "ERROR: .env.docker still has placeholder values (change-me...)." >&2
+  echo "Delete it to get fresh random secrets:  rm .env.docker  then run this script again." >&2
+  exit 1
+fi
+
+# Port must be free (a port held by docker-proxy is our own stack from an earlier run).
+if command -v ss >/dev/null 2>&1; then
+  HOLDER="$(ss -ltnpH "sport = :$PORT" 2>/dev/null | grep -v docker-proxy || true)"
+  if [ -n "$HOLDER" ]; then
+    echo "ERROR: port $PORT is already used by another program:" >&2
+    echo "$HOLDER" | head -n 3 >&2
+    echo "Pick a free port, e.g.:  bash deploy/server_setup.sh $IP 8000" >&2
+    exit 1
+  fi
+fi
 # Port for docker compose (read from .env; not used inside the containers).
 echo "WEB_PORT=$PORT" > .env
 

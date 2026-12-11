@@ -77,6 +77,11 @@ Run every server command as root: log in as root, or run `sudo -i` first.
    (mode 600, kept on later runs), opens port 80 in ufw if ufw is on, and starts the stack.
 3. In the app, set the server to `http://SERVER_IP`. The admin panel is `http://SERVER_IP/admin/`.
 
+If the server already runs a website on port 80, give SiteLog its own port:
+`bash deploy/server_setup.sh SERVER_IP 8000`. The app's server is then `http://SERVER_IP:8000`;
+open that port in the hosting panel's firewall too. Don't copy `.env.docker.example` by hand:
+the script writes `.env.docker` with random secrets and refuses one that still has placeholders.
+
 **Update later:** push from your PC, then on the server:
 ```bash
 cd /opt/sitelog && git pull && cd backend && bash deploy/server_setup.sh SERVER_IP
