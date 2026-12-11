@@ -1,0 +1,22 @@
+# Keep the image small and free of local data and secrets.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.log
+.git/
+.gitignore
+.idea/
+.vscode/
+docker-compose*.yml
+Dockerfile
+.dockerignore
+deploy/nginx/

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+backend/media/
+backend/staticfiles/
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.log
+
+# Release bundles and signing keys
+dist/
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+firebase*.json
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/android/local.properties
+mobile/ios/Pods/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

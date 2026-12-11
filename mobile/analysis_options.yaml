@@ -1,0 +1,47 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    missing_required_param: error
+    unused_import: error
+    unused_local_variable: error
+    dead_code: warning
+  exclude:
+    - "**/*.g.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - avoid_slow_async_io
+    - cancel_subscriptions
+    - close_sinks
+    - discarded_futures
+    - unawaited_futures
+    - use_build_context_synchronously
+    - throw_in_finally
+    - unnecessary_statements
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - prefer_final_in_for_each
+    - prefer_single_quotes
+    - require_trailing_commas
+    - sort_child_properties_last
+    - use_super_parameters
+    - use_colored_box
+    - use_decorated_box
+    - sized_box_for_whitespace
+    - avoid_unnecessary_containers
+    - unnecessary_lambdas
+    - directives_ordering
+    - always_use_package_imports
+    - avoid_print

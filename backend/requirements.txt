@@ -1,0 +1,13 @@
+Django>=5.2,<5.3
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-filter>=24.0
+django-cors-headers>=4.4
+drf-spectacular>=0.27
+dj-database-url>=2.2
+psycopg[binary]>=3.2
+Pillow>=10.4
+python-dotenv>=1.0
+gunicorn>=27.0; sys_platform != "win32"  # 27+ for --no-control-socket
+# Optional: real push notifications (set FIREBASE_CREDENTIALS_FILE)
+# firebase-admin>=6.5
