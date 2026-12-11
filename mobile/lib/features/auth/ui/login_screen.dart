@@ -137,7 +137,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               keyboardType: TextInputType.url,
                               decoration: const InputDecoration(
                                 labelText: 'Server address',
-                                helperText: 'e.g. http://192.168.1.20:8000 for a server on the site network',
+                                helperText: 'Clear it to use the SiteLog server ($productionServerUrl)',
                               ),
                             ),
                           ],

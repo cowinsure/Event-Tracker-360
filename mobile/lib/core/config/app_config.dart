@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,11 +9,11 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 const _serverKey = 'server_url';
 const _definedServer = String.fromEnvironment('API_BASE_URL');
 
-String defaultServerUrl() {
-  if (_definedServer.isNotEmpty) return _definedServer;
-  // The Android emulator reaches the host machine at 10.0.2.2.
-  return Platform.isAndroid ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
-}
+/// The hosted SiteLog server. Local development: build with
+/// --dart-define=API_BASE_URL=http://10.0.2.2:8000 (Android emulator → this PC).
+const productionServerUrl = 'http://217.217.249.227:8000';
+
+String defaultServerUrl() => _definedServer.isNotEmpty ? _definedServer : productionServerUrl;
 
 String normalizeServerUrl(String raw) {
   var url = raw.trim();
