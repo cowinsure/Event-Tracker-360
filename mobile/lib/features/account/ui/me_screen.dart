@@ -74,6 +74,18 @@ class MeScreen extends ConsumerWidget {
                 style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
               ),
             ),
+          if (user != null && !user.isStaff) ...[
+            const SectionLabel('Your company'),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.add_business_outlined),
+                title: const Text('Create a company'),
+                subtitle: const Text('Run your own projects and team. You will be the owner.'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push('/company/new'),
+              ),
+            ),
+          ],
           const SectionLabel('Appearance'),
           GlassPanel(
             padding: EdgeInsets.all(context.space.sm),

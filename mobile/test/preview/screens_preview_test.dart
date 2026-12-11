@@ -399,6 +399,63 @@ void main() {
       await snap(tester, 'project_form_$theme');
     });
 
+    // Extra light-theme shots for the quick-start guide.
+    if (theme == 'light') {
+      testWidgets('guide screens', skip: !_enabled, (tester) async {
+        Future<void> type(String label, String text) async {
+          await tester.enterText(find.widgetWithText(TextFormField, label).first, text);
+          FocusManager.instance.primaryFocus?.unfocus();
+        }
+
+        final router = await start(tester, theme: theme);
+        router.go('/company/new');
+        await tester.pump();
+        await type('Company name', 'Demo Event Works');
+        await snap(tester, 'guide_company');
+
+        router.go('/projects');
+        await tester.pump();
+        router.push('/projects/new').ignore();
+        await tester.pump(const Duration(milliseconds: 400));
+        await type('Project name', 'Acme Pavilion – City Trade Fair');
+        await type('Venue', 'ICCB Hall 4');
+        await snap(tester, 'guide_project_form');
+
+        router.go('/projects');
+        await tester.pump();
+        unawaited(router.push('/projects/p1'));
+        await snap(tester, 'guide_project');
+
+        unawaited(router.push('/projects/p1/items/new'));
+        await tester.pump(const Duration(milliseconds: 400));
+        await type('Name *', 'Photo booth');
+        await type('Placement', 'Hall B, stall 12');
+        await snap(tester, 'guide_item_form');
+
+        router.pop();
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.tap(find.byWidgetPredicate((w) => w is Tab && w.text == 'Team'));
+        await snap(tester, 'guide_team');
+
+        await tester.tap(find.text('Add').last);
+        await tester.pump(const Duration(milliseconds: 400));
+        await type('Phone (with country code)', '+8801712345678');
+        await type('Full name', 'Rafi Rigger');
+        await type('Temporary password', 'site-2026');
+        await snap(tester, 'guide_add_member');
+      });
+
+      testWidgets('guide sign-up', skip: !_enabled, (tester) async {
+        final router = await start(tester, theme: theme, signedIn: false);
+        router.go('/register');
+        await tester.pump();
+        await tester.enterText(find.widgetWithText(TextFormField, 'Full name'), 'Olivia Owner');
+        await tester.enterText(find.widgetWithText(TextFormField, 'Phone (with country code)'), '+8801700000000');
+        FocusManager.instance.primaryFocus?.unfocus();
+        await snap(tester, 'guide_register');
+      });
+    }
+
     testWidgets('preview login ($theme)', skip: !_enabled, (tester) async {
       await start(tester, theme: theme, signedIn: false);
       await snap(tester, 'login_$theme');
